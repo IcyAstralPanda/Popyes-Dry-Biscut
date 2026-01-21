@@ -1,0 +1,115 @@
+import random
+
+m_name = ""
+m_hit_points = 150
+m_min_attack_stength = 15
+m_max_attack_stength = 100
+
+b_name = "Baby Bear"
+b_hit_points = 75
+b_min_attack_strength = 15
+b_max_attack_strength = 40
+
+d_name = "Daddy Bear"
+d_hit_points = 100
+d_min_attack_strength = 30
+d_max_attack_strength = 70
+
+n_name = "Mama Bear"
+n_hit_points = 200
+n_min_attack_stength = 50
+n_max_attack_strength = 100
+
+bears = [ ["Baby Bear", 75, 15, 40],["Daddy Bear", 100, 25, 50],["Mama Bear", 200, 50, 100] ]
+
+
+def create_man():
+    global m_name, m_hit_points, m_min_attack_stength, m_max_attack_stength
+    print("Welcome to Man VS Bear!")
+    m_name = input("What is your man's name? ")
+    print("That is a glorious name")
+    m_hit_points = print("(YOU) I have 150 hit points!")
+    m_min_attack_stength = print("(YOU) I have 15 physical hit points minimum!")
+    m_max_attack_stength = print("(YOU) I have 100 physical hit points maximum!")
+
+def create_bear():
+    global b_name, b_hit_points, b_min_attack_strength, b_max_attack_stength
+    global d_name, d_hit_points, d_min_attack_stength, d_max_attack_strength
+    global n_name, n_hit_points, n_min_attack_strength, n_max_attack_strength
+    print("You will be fighting Baby Bear, Daddy Bear, & Mama Bear.")
+    b_name = print("I am Baby Bear!")
+    d_name = print("I am Daddy Bear!")
+    n_name = print("I am Mama Bear!")
+
+
+def fight():
+    global m_hit_points, b_hit_points
+    print("We are now ready to fight! The man goes first")
+    while True:
+        input("Please press any key and [ENTER] when you are ready for the man to attack the Baby Bear.")
+
+        m_punch_strength = random.randint(m_min_attack_stength, m_max_attack_stength)
+        b_hit_points = b_hit_points - m_punch_strength
+        if b_hit_points <= 0:
+            print("That was a critical strike. The Baby Bear is now asleep. You won!")
+
+        input(f"You struck the bear with a punch of {m_punch_strength}. The Baby Bear now has {b_hit_points} hit points remaining. It is the bear's turn to go. "
+              f"Press a and [ENTER] when you are ready for the Baby Bear to strike. ")
+
+        b_punch_strength = random.randint (b_min_attack_strength, b_max_attack_stength)
+        m_hit_points = m_hit_points - b_punch_strength
+        if m_hit_points <= 0:
+            print("That was a critical strike. You are now dead. Loser!")
+
+        print(f"The Baby Bear struck you with a punch strength of {b_punch_strength}. You now have {m_hit_points} hit points remaining. It is your turn to go again. ")
+def reset_m_hit_points():
+    global m_hit_points
+    m_hit_points = 150
+
+def fight_daddy_bear(d_max_attack_stength=70):
+    global m_hit_points, d_hit_points
+    print("We are now ready to fight Daddy Bear! Press [ENTER] when you are ready to fight Daddy Bear.")
+    m_punch_strength = random.randint(m_min_attack_stength, m_max_attack_stength)
+    d_hit_points = d_hit_points - m_punch_strength
+    if d_hit_points <= 0:
+        print("That was a critical strike. The Daddy Bear is now asleep. You won!")
+
+    input(
+        f"You struck the bear with a punch of {m_punch_strength}. The Daddy Bear now has {d_hit_points} hit points remaining. It is the bear's turn to go. "
+        f"Press a and [ENTER] when you are ready for the Daddy Bear to strike. ")
+
+    d_punch_strength = random.randint(d_min_attack_strength, d_max_attack_stength)
+    m_hit_points = m_hit_points - d_punch_strength
+    if m_hit_points <= 0:
+        print("That was a critical strike. You are now dead. Loser!")
+
+    print(
+        f"The Daddy Bear struck you with a punch strength of {d_punch_strength}. You now have {m_hit_points} hit points remaining. It is your turn to go again. ")
+
+
+def fight_mama_bear(d_hit_points=200, d_max_attack_stength=100):
+    global m_hit_points, n_hit_points
+    print("We are now ready to fight Mama Bear! Press [ENTER] when you are ready to fight Mama Bear.")
+    m_punch_strength = random.randint(m_min_attack_stength, m_max_attack_stength)
+    d_hit_points = d_hit_points - m_punch_strength
+    if d_hit_points <= 0:
+        print("That was a critical strike. The Mama Bear is now asleep. You won!")
+
+    input(
+        f"You struck the bear with a punch of {m_punch_strength}. The Mama Bear now has {d_hit_points} hit points remaining. It is the bear's turn to go. "
+        f"Press a and [ENTER] when you are ready for the Daddy Bear to strike. ")
+
+    d_punch_strength = random.randint(d_min_attack_strength, d_max_attack_stength)
+    m_hit_points = m_hit_points - d_punch_strength
+    if m_hit_points <= 0:
+        print("That was a critical strike. You are now dead. Loser!")
+
+    print(
+        f"The Mama Bear struck you with a punch strength of {d_punch_strength}. You now have {m_hit_points} hit points remaining. It is your turn to go again. ")
+
+
+create_man()
+create_bear()
+fight()
+fight_daddy_bear()
+reset_m_hit_points()
